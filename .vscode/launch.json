@@ -5,17 +5,8 @@
       "name": "Run Extension",
       "type": "extensionHost",
       "request": "launch",
-      "args": [
-        "--extensionDevelopmentPath=${workspaceFolder}"
-      ],
-      "outFiles": [
-        "${workspaceFolder}/dist/**/*.js"
-      ],
-      "log": true,
-      "preLaunchTask": {
-        "type": "npm",
-        "script": "build"
-      }
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}"],
+      "outFiles": ["${workspaceFolder}/dist/**/*.js"]
     },
     {
       "name": "Extension Tests",
@@ -25,9 +16,7 @@
         "--extensionDevelopmentPath=${workspaceFolder}",
         "--extensionTestsPath=${workspaceFolder}/dist/src/test/suite/index"
       ],
-      "outFiles": [
-        "${workspaceFolder}/dist/src/test/**/*.js"
-      ],
+      "outFiles": ["${workspaceFolder}/dist/src/test/**/*.js"],
       "preLaunchTask": "${defaultBuildTask}"
     }
   ]

@@ -91,18 +91,18 @@
   },
   "scripts": {
     "vscode:prepublish": "npm run build",
-    "esbuild-extension": "esbuild ./src/extension.ts --external:vscode --bundle --outfile=out/extension.js --format=cjs --platform=node --minify --sourcemap",
+    "esbuild-extension": ".\\node_modules\\.bin\\esbuild ./src/extension.ts --external:vscode --bundle --outfile=out/extension.js --format=cjs --platform=node --minify --sourcemap",
     "build": "npm run esbuild-extension",
     "compile": "tsc --build",
     "prepare": "husky && npm run copy-wasms",
-    "copy-wasms": "mkdir -p out && cp node_modules/@cucumber/language-service/dist/*.wasm out",
+    "copy-wasms": "node -e \"const fs = require('fs'); if (!fs.existsSync('out')) fs.mkdirSync('out');\" && cpx \"node_modules/@cucumber/language-service/dist/*.wasm\" out",
     "pretest": "npm run compile",
     "eslint": "eslint src --ext ts",
     "eslint-fix": "eslint src --ext ts --max-warnings 0 --fix",
     "test": "node ./dist/src/test/runTest.js",
     "prepublishOnly": "npm run update-settings-docs",
-    "update-settings-docs": "./scripts/update-settings-docs.sh",
-    "vscode-types-compatible": "./scripts/vscode-types-compatible.sh",
+    "update-settings-docs": ".\\scripts\\update-settings-docs.sh",
+    "vscode-types-compatible": ".\\scripts\\vscode-types-compatible.sh",
     "package": "vsce package",
     "publish": "vsce publish"
   },
@@ -112,6 +112,7 @@
   },
   "dependencies": {
     "@cucumber/language-server": "1.7.0",
+    "cpx": "^1.5.0",
     "vscode-languageclient": "9.0.1"
   },
   "devDependencies": {
